@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Redis CRUD UI</title>
+  </head>
+  <body>
+    <h1>Redis Users</h1>
+
+    <h2>Add / Update User</h2>
+    <form method="post">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="create" />
+      ID: <input type="text" name="user_id" required /> Name:
+      <input type="text" name="name" required />
+      <button type="submit">Create / Update</button>
+    </form>
+
+    <h2>Existing Users</h2>
+    <table border="1" cellpadding="5">
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Actions</th>
+      </tr>
+      {% for user_id, name in users.items %}
+      <tr>
+        <td>{{ user_id }}</td>
+        <td>{{ name }}</td>
+        <td>
+          <form method="post" style="display: inline">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="delete" />
+            <input type="hidden" name="user_id" value="{{ user_id }}" />
+            <button type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="3">No users found.</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>
